@@ -14,6 +14,12 @@ interface Props {
 const { project, number, showImage = false } = Astro.props;
 const pageHref = `/projects/${project.slug}`;
 
+// Use the project's preview picture, or its first screenshot if it has none.
+let imageSrc = project.images[0].src;
+if (project.previewImage) {
+  imageSrc = project.previewImage;
+}
+
 // A live project shows its status and its image border in green.
 let statusClass = 'text-muted';
 let imageBorderClass = 'border-rule hover:border-rule-strong';
@@ -24,9 +30,9 @@ if (project.status === 'live') {
 ---
 
 <section class="flex flex-col gap-4">
-  <div class="grid grid-cols-[40px_minmax(0,1fr)_auto] sm:grid-cols-[48px_minmax(0,1fr)_96px] gap-4">
+  <div class="grid grid-cols-[40px_minmax(0,1fr)_auto] sm:grid-cols-[48px_minmax(0,1fr)_96px] gap-4 items-baseline">
     <span class="text-muted">{number}</span>
-    <a href={pageHref} class="font-medium hover:text-felt hover:underline">{project.title}</a>
+    <a href={pageHref} class="text-xl md:text-2xl font-bold hover:text-felt hover:underline">{project.title}</a>
 
     <!-- A live project's status links to its demo -->
     {project.link ? (
@@ -41,7 +47,7 @@ if (project.status === 'live') {
   {showImage && (
     <a href={pageHref} class="block">
       <img
-        src={project.images[0].src}
+        src={imageSrc}
         alt={`${project.title} screenshot`}
         loading="lazy"
         class={`w-full h-auto border ${imageBorderClass}`}

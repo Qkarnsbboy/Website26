@@ -4,6 +4,7 @@
 // Live and in-progress projects show a large screenshot.
 // Planned projects are text rows only.
 import BaseLayout from '../layouts/BaseLayout.astro';
+import LogoGrid from '../components/LogoGrid.astro';
 import ProjectRow from '../components/ProjectRow.astro';
 import { projects } from '../data/projects';
 
@@ -22,29 +23,36 @@ for (let i = 0; i < projects.length; i++) {
 ---
 
 <BaseLayout>
-  <!-- Short bio: one fact per line -->
-  <div class="flex flex-col text-lg md:text-xl leading-normal max-w-[720px]">
-    <p>Currently tech strategy at <b>Strategy&amp;</b>.</p>
-    <p>Previously software engineering at <b>Microsoft</b>.</p>
-    <p class="text-muted">Studied CS + Business at USC.</p>
-    <p class="text-muted">Avid poker player and gamer.</p>
-    <p class="text-muted">Based in New York.</p>
+  <!-- Bio on the left, logos on the right (below the bio on a small screen) -->
+  <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-8">
+    <!-- Short bio: one fact per line -->
+    <div class="flex flex-col text-lg md:text-xl leading-normal max-w-[720px]">
+      <p>Currently tech strategy at <b>Strategy&amp;</b>.</p>
+      <p>Previously software engineering at <b>Microsoft</b>.</p>
+      <p class="text-muted">Studied CS + Business at USC.</p>
+      <p class="text-muted">Avid poker player and gamer.</p>
+      <p class="text-muted">Based in New York.</p>
+    </div>
+
+    <LogoGrid />
   </div>
 
   <div class="border-t border-rule-strong"></div>
 
-  <span class="text-muted -mb-6"><span class="text-felt">//</span> projects</span>
+  <span class="text-muted text-xl md:text-2xl -mb-6">Projects</span>
 
   {featured.map((entry) => (
     <ProjectRow project={entry.project} number={entry.number} showImage />
   ))}
 
-  <!-- Planned projects: a compact list with thin lines -->
-  <div class="flex flex-col border-t border-rule-strong">
-    {planned.map((entry) => (
-      <div class="py-3 border-b border-rule">
-        <ProjectRow project={entry.project} number={entry.number} />
-      </div>
-    ))}
-  </div>
+  <!-- Planned projects: a compact list with thin lines (hidden when there are none) -->
+  {planned.length > 0 && (
+    <div class="flex flex-col border-t border-rule-strong">
+      {planned.map((entry) => (
+        <div class="py-3 border-b border-rule">
+          <ProjectRow project={entry.project} number={entry.number} />
+        </div>
+      ))}
+    </div>
+  )}
 </BaseLayout>

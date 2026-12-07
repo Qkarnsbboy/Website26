@@ -27,6 +27,7 @@ BaseLayout (left Sidebar + right content)
   ├── /projects/<slug>      src/pages/projects/[slug].astro
   ├── /experience/<slug>    src/pages/experience/[slug].astro
   ├── /poker                src/pages/poker.astro
+  ├── /gaming               src/pages/gaming.astro
   └── /about                src/pages/about.astro (LinkedIn, GitHub, resume links)
 ```
 

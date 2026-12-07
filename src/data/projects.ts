@@ -14,12 +14,44 @@ export interface Project {
   slug: string; // used in the page address: /projects/<slug>
   title: string;
   description: string;
-  images: Screenshot[]; // the first one also shows on the home page
+  images: Screenshot[]; // shown on the project page
+  previewImage?: string; // home page picture; if missing, the first of images is used
   status: ProjectStatus;
   link: string | null; // live demo, if there is one
 }
 
 export const projects: Project[] = [
+  {
+    slug: 'skinstreet',
+    title: 'SkinStreet',
+    description:
+      'Takes historical prices for Counter-Strike skins and builds options chains on top of them, treating the skin market like a tradable asset.',
+    previewImage: '/assets/SkinStreet_Preview.png',
+    images: [
+      {
+        src: '/assets/SkinStreet_Index.png',
+        title: 'Market Index',
+      },
+      {
+        src: '/assets/SkinStreet_HeatMap.png',
+        title: 'Heat Map',
+      },
+      {
+        src: '/assets/SkinStreet_Skins.png',
+        title: 'Skins',
+      },
+      {
+        src: '/assets/SkinStreet_PriceHistory.png',
+        title: 'Price History',
+      },
+      {
+        src: '/assets/SkinStreet_OptionsChain.png',
+        title: 'Options Chain',
+      },
+    ],
+    status: 'live',
+    link: 'https://skinstreet.app/',
+  },
   {
     slug: 'poker-hand-analyzer',
     title: 'Poker Hand Analyzer',
@@ -50,24 +82,6 @@ export const projects: Project[] = [
     images: [{ src: '/assets/Strategy_Visualizer_App.png', title: 'Inputs + Payoff Diagram' }],
     status: 'live',
     link: 'https://strategy-visualizer-hazel.vercel.app/',
-  },
-  {
-    slug: 'skinstreet',
-    title: 'SkinStreet',
-    description:
-      'Takes historical prices for Counter-Strike skins and builds options chains on top of them, treating the skin market like a tradable asset.',
-    images: [{ src: '/assets/SteamSkin.webp' }],
-    status: 'wip',
-    link: null,
-  },
-  {
-    slug: 'gamertag-lookup',
-    title: 'Gamertag Lookup',
-    description:
-      "Look up a player once and get their stats from every game they play, pulled together from each platform's separate database.",
-    images: [{ src: '/assets/GamerTag_Lookup.jpeg' }],
-    status: 'planned',
-    link: null,
   },
 ];
 

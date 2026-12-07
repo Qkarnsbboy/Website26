@@ -1,0 +1,26 @@
+---
+// LogoGrid.astro
+// The logos beside the bio on the home page, two per row.
+
+// One logo. The image class sets how the logo fills its tile.
+interface Logo {
+  name: string;
+  src: string;
+  imageClass: string;
+}
+
+const logos: Logo[] = [
+  { name: 'Strategy&', src: '/assets/strategy&_logo.jpeg', imageClass: 'object-cover scale-[1.2]' },
+  { name: 'Microsoft', src: '/assets/ms_logo.png', imageClass: 'object-cover' },
+  { name: 'USC', src: '/assets/usc_sc_logo.svg', imageClass: 'object-contain bg-[#9d2235] p-2' },
+  { name: 'Poker', src: '/assets/poker_icon3.jpg', imageClass: 'object-cover' },
+];
+---
+
+<div class="grid grid-cols-2 gap-3 w-fit flex-shrink-0">
+  {logos.map((logo) => (
+    <div class="w-20 h-20 overflow-hidden border border-rule">
+      <img src={logo.src} alt={logo.name} class={`w-full h-full ${logo.imageClass}`} />
+    </div>
+  ))}
+</div>
