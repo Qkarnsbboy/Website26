@@ -75,4 +75,19 @@ if (project.status === 'live') {
       open live demo ↗
     </a>
   )}
+
+  <!-- Tech stack, if there is one: one row per area -->
+  {project.techStack && (
+    <section class="flex flex-col gap-3">
+      <h2 class="font-medium">Tech Stack</h2>
+      <dl class="flex flex-col gap-3 md:gap-2">
+        {project.techStack.map((row) => (
+          <div class="flex flex-col md:flex-row md:gap-6">
+            <dt class="text-muted md:w-36 md:shrink-0">{row.area}</dt>
+            <dd>{row.tools}</dd>
+          </div>
+        ))}
+      </dl>
+    </section>
+  )}
 </BaseLayout>

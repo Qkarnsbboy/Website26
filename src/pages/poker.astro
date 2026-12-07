@@ -68,7 +68,7 @@ const links = [
 
   <!-- Stats -->
   <section class="flex flex-col gap-3 max-w-[640px]">
-    <span class="text-muted">Stats</span>
+    <span class="font-medium">Stats</span>
     <dl class="flex flex-col border-t border-rule-strong">
       {stats.map((stat) => (
         <div class="grid grid-cols-[minmax(0,1fr)_auto] gap-4 py-3 border-b border-rule">
@@ -81,13 +81,13 @@ const links = [
 
   <!-- Transferable skills, as one plain line -->
   <section class="flex flex-col gap-3 max-w-[640px]">
-    <span class="text-muted">Skills</span>
+    <span class="font-medium">Skills</span>
     <p>{skills.join(', ')}</p>
   </section>
 
   <!-- Outside links -->
   <section class="flex flex-col gap-1">
-    <span class="text-muted mb-2">Links</span>
+    <span class="font-medium mb-2">Links</span>
     {links.map((link) => (
       <a href={link.href} target="_blank" rel="noopener noreferrer" class="hover:text-felt hover:underline">
         {link.label} ↗

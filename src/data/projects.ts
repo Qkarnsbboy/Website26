@@ -10,10 +10,17 @@ export interface Screenshot {
   title?: string;
 }
 
+// One row of the tech stack, for example "Backend" and "Python, FastAPI".
+export interface TechStackRow {
+  area: string;
+  tools: string;
+}
+
 export interface Project {
   slug: string; // used in the page address: /projects/<slug>
   title: string;
   description: string;
+  techStack?: TechStackRow[]; // shown at the end of the project page, if there is one
   images: Screenshot[]; // shown on the project page
   previewImage?: string; // home page picture; if missing, the first of images is used
   status: ProjectStatus;
@@ -23,9 +30,17 @@ export interface Project {
 export const projects: Project[] = [
   {
     slug: 'skinstreet',
-    title: 'SkinStreet',
+    title: 'Skin Street',
     description:
       'Takes historical prices for Counter-Strike skins and builds options chains on top of them, treating the skin market like a tradable asset.',
+    techStack: [
+      { area: 'Frontend', tools: 'Next.js, React, JavaScript, CSS, Lightweight Charts (TradingView)' },
+      { area: 'Backend', tools: 'Python, FastAPI' },
+      { area: 'Database', tools: 'PostgreSQL, SQLAlchemy' },
+      { area: 'Data pipeline', tools: 'Python, CSMarketAPI' },
+      { area: 'Modeling', tools: 'pandas, NumPy, SciPy' },
+      { area: 'Infrastructure', tools: 'Render, Neon, GitHub Actions' },
+    ],
     previewImage: '/assets/SkinStreet_Preview.png',
     images: [
       {
@@ -57,6 +72,15 @@ export const projects: Project[] = [
     title: 'Poker Hand Analyzer',
     description:
       'Input a poker hand and receive recommendations based on both poker theory and exploits.',
+    techStack: [
+      { area: 'Frontend', tools: 'React, TypeScript, Vite, Tailwind' },
+      { area: 'Backend', tools: 'FastAPI, Python' },
+      { area: 'Database', tools: 'PostgreSQL (Supabase)' },
+      { area: 'Auth', tools: 'Supabase Auth' },
+      { area: 'AI', tools: 'Claude API' },
+      { area: 'Hosting', tools: 'Render' },
+      { area: 'Testing and CI', tools: 'pytest, Vitest, GitHub CI' },
+    ],
     images: [
       {
         src: '/assets/Poker_Analyzer_App.png',
